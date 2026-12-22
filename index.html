@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>မင်းအတွက် စာလေး</title>
+<meta name="claude:search" content="A playful Burmese love card with three yes-or-no questions where the No button dodges away. After three yes answers an envelope appears and opens into a love letter.">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--a:#ffe04a;--b:#ff6f9f;--card:#fff8ee;--ink:#7a1f3d}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--a:#5c3b12;--b:#5e1836;--card:#2c1a22;--ink:#ffd9e4}}
+:root[data-theme="dark"]{color-scheme:dark;--a:#5c3b12;--b:#5e1836;--card:#2c1a22;--ink:#ffd9e4}
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:'Noto Sans Myanmar',sans-serif;color:var(--ink);background:linear-gradient(160deg,var(--a),var(--b));display:flex;align-items:center;justify-content:center;padding:18px;overflow:hidden auto}
+.card{background:var(--card);border-radius:22px;padding:24px 18px;width:100%;max-width:360px;text-align:center;box-shadow:0 14px 40px #6a103033;margin:auto;line-height:2}
+svg{width:150px;height:110px}
+.row{display:flex;gap:14px;justify-content:center;align-items:center;min-height:130px;margin-top:8px}
+button{font:700 1rem 'Noto Sans Myanmar',sans-serif;color:#fff;border:0;border-radius:99px;padding:.4em 1.8em;line-height:2;cursor:pointer;transition:transform .2s,font-size .2s,left .2s,top .2s}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#yes{background:#ff4757}#no{background:#5b35d5;position:relative}
+#tip{min-height:2em;font-size:.85rem}
+#env{background:none;color:var(--ink);font-size:1rem;padding:0;margin:auto;animation:bob 1.6s ease-in-out infinite}
+#env span{display:block;font-size:6rem;line-height:1.4}
+@keyframes bob{50%{transform:translateY(-10px)}}
+#letter{text-align:left}#letter h1{font-size:1.15rem;text-align:center}
+#letter p{margin-top:12px;font-size:.95rem}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="card" id="quiz">
+  <svg viewBox="0 0 150 110" role="img" aria-label="ကြက်ပေါက်လေးနှစ်ကောင်">
+    <circle cx="52" cy="65" r="40" fill="#ffd95a"/><circle cx="100" cy="65" r="40" fill="#ffab91"/>
+    <g fill="#3a2608"><circle cx="40" cy="56" r="4"/><circle cx="62" cy="56" r="4"/><circle cx="90" cy="56" r="4"/><circle cx="112" cy="56" r="4"/></g>
+    <path d="M51 65l10 4-10 6zM101 65l-10 4 10 6z" fill="#f28a1e"/>
+    <path d="M76 24c-18-10-9-28 0-16c9-12 18 6 0 16" fill="#ef4470"/>
+  </svg>
+  <h2 id="q" style="font-size:1.05rem"></h2>
+  <div class="row"><button id="yes">Yes</button><button id="no">No</button></div>
+  <p id="tip" aria-live="polite"></p>
+</div>
+<button id="env" hidden><span>💌</span>မင်းအတွက် စာလေး ✨ (နှိပ်ဖွင့်ပါ)</button>
+<article class="card" id="letter" hidden>
+  <h1>💗 ချစ်ရပါသော… 💗</h1>
+  <p>ဒီကမ္ဘာပေါ်မှာ လူတွေအများကြီးရှိပေမယ့် ကိုယ့်ကို ပြုံးစေနိုင်တဲ့သူကတော့ မင်းပါပဲ။</p>
+  <p>ပျော်တဲ့နေ့ရော ပင်ပန်းတဲ့နေ့ရော မင်းဘေးမှာ ရှိနေပေးချင်တယ်။ မင်းစကားလေးတွေကိုလည်း အမြဲနားထောင်ပေးမယ်။</p>
+  <p>အခွင့်ရေးပြန်ပေးလို့ ကျေးဇူးပါ။ အမြဲတမ်း ချစ်နေမှာပါ 🌹✨</p>
+  <p style="text-align:right">love you so much ❤️</p>
+</article>
+<script>
+const $=id=>document.getElementById(id);
+const qs=['ပြန်ချစ်ပါတော့လား… နော် 💕','တကယ် အမြဲတမ်း ချစ်ပေးမှာလား… 🥺','တကယ်ကြီး အဖြေပြန်ပေးလိုက်တာလား? 💖'];
+const tips=['⚠️ Yes ပဲ နှိပ်ပါ 🥺','⚠️ No ကို နှိပ်ခွင့် မရှိပါဘူး 💔','⚠️ No နှိပ်လို့ မရဘူးနော်'];
+let i=0,n=0;
+const no=$('no'),yes=$('yes');
+function show(){n=0;$('q').textContent=qs[i];$('tip').textContent='';yes.style.fontSize='';no.style.left=no.style.top='0px'}
+function dodge(e){
+  e.preventDefault();
+  no.style.left=(Math.random()*100-70)+'px';
+  no.style.top=(Math.random()*90-45)+'px';
+  $('tip').textContent=tips[n%3];n++;
+  if(i===2)yes.style.fontSize=(1+Math.min(n,5)*.25)+'rem';
+}
+no.addEventListener('pointerdown',dodge);
+no.addEventListener('click',e=>{if(e.detail===0)dodge(e)});
+yes.onclick=()=>{if(++i<qs.length)show();else{$('quiz').hidden=true;$('env').hidden=false}};
+$('env').onclick=()=>{$('env').hidden=true;$('letter').hidden=false};
+show();
+</script>
+</body>
+</html>
